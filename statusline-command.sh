@@ -1,7 +1,11 @@
 #!/bin/bash
 # statusLine command for Claude Code
 # Line 1: host:dir
-# Line 2: <m><e> ctx:[bar] 5h:[bar]>ETA w:[bar]>ETA <model> <effort>
+# Line 2: <m><e> ctx:[bar] w:[bar]>ETA <model> <effort>
+#
+# No 5h gauge: since Claude Code ~2.1.3xx the payload carries only
+# .rate_limits.seven_day (the 5-hour limit is gone). five_hour is still read
+# and logged, so the log keeps its 5 columns for the check-usage skill.
 #
 # <m><e> is a short model+effort tag in the leftmost column, so the current
 # model and effort are readable without scanning to the end of the line,
@@ -184,7 +188,6 @@ render_bar() {
 }
 
 ctx_bar=$(render_bar "$ctx")
-five_bar=$(render_bar "$five")
 week_bar=$(render_bar "$week")
 
 # The reset time (blue) is always shown when available -- i.e. when you get the
@@ -201,7 +204,6 @@ eta_disp() {                      # eta_disp <eta_epoch> <reset_epoch>
   fi
 }
 
-five_eta_disp=$(eta_disp "$(forecast 2 4 "$five" "$fr")" "$fr")
 week_eta_disp=$(eta_disp "$(forecast 3 5 "$week" "$wr")" "$wr")
 
 model_display=""
@@ -247,7 +249,7 @@ effort_display=""
 [ -n "$effort" ] && effort_display=$(printf ' \033[01;35m%s\033[00m' "$effort")
 
 printf '\033[01;34m%s\033[00m:\033[01;33m%s\033[00m\n' "$host" "$dir"
-printf '%sctx:[%s] 5h:[%s]%s w:[%s]%s %s%s' \
+printf '%sctx:[%s] w:[%s]%s %s%s' \
   "$model_short_display" \
-  "$ctx_bar" "$five_bar" "$five_eta_disp" "$week_bar" "$week_eta_disp" \
+  "$ctx_bar" "$week_bar" "$week_eta_disp" \
   "$model_display" "$effort_display"
