@@ -10,7 +10,7 @@ A collection of Claude Code skills, slash commands, and helper scripts, managed 
 skills/<skill-name>/SKILL.md
 commands/<command-name>.md
 bin/<script-name>
-statusline-command.sh
+skills/edit-statusline/scripts/statusline-command.sh
 ```
 
 ## Installation
@@ -28,7 +28,7 @@ ln -s "$PWD/commands/<command-name>.md" ~/.claude/commands/<command-name>.md
 ln -s "$PWD/bin/<script-name>" ~/bin/<script-name>
 
 # statusLine command
-ln -s "$PWD/statusline-command.sh" ~/.claude/statusline-command.sh
+ln -s "$PWD/skills/edit-statusline/scripts/statusline-command.sh" ~/.claude/statusline-command.sh
 ```
 
 ## Skills
@@ -38,6 +38,7 @@ ln -s "$PWD/statusline-command.sh" ~/.claude/statusline-command.sh
 | [compact-unfreeze](skills/compact-unfreeze/) | Work around the Remote Control + `/compact` frozen-input bug by arming a background Monitor to flush the stuck queue |
 | [heart-beat](skills/heart-beat/) | Say `heart-beat X分`: work autonomously until the proof is complete, with a CronCreate heartbeat so the session never stays idle longer than X minutes |
 | [autonomy-stat](skills/autonomy-stat/) | Measure an agent's per-turn self-running time from a session JSONL and render it as an interactive HTML chart (model-work vs tool-wait) |
+| [edit-statusline](skills/edit-statusline/) | Compare the statusLine payload Claude Code sends now with a redacted past example, decide what the status line should show, and edit it |
 | [check-usage](skills/check-usage/) | Report the 5-hour and weekly rate-limit state: percent used, reset time, and the exhaustion forecast at the current pace |
 | [mermaid](skills/mermaid/) | Rules for drawing Mermaid diagrams: no node fills, no diamonds, short captions |
 | [manim-tts](skills/manim-tts/) | Pitfalls of building narrated explainer videos with manim + VOICEVOX TTS: cache-dropped audio, mobjects that reappear, LaTeX failures on Japanese |
@@ -74,9 +75,11 @@ ln -s "$PWD/statusline-command.sh" ~/.claude/statusline-command.sh
 
 ## statusLine
 
-[statusline-command.sh](statusline-command.sh) draws the two-line status line:
-`host:dir` on top, then gauges for the context window and the 5-hour / weekly rate
-limits, each with an exhaustion forecast, plus the model and effort level. It also
+[statusline-command.sh](skills/edit-statusline/scripts/statusline-command.sh) draws the two-line status line:
+`host:dir` on top, then gauges for the context window and the weekly rate
+limit with an exhaustion forecast, plus the model and effort level.
+It lives in the [edit-statusline](skills/edit-statusline/) skill; `statusline-command.sh`
+at the repo root is a link to it, kept for older installs. It also
 appends every rate-limit reading to `~/.claude/statusline-usage.log`, which is what
 the [check-usage](skills/check-usage/) skill reads.
 

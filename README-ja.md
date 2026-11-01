@@ -10,7 +10,7 @@ Claude Code のスキル・スラッシュコマンド・ヘルパースクリ�
 skills/<skill-name>/SKILL.md
 commands/<command-name>.md
 bin/<script-name>
-statusline-command.sh
+skills/edit-statusline/scripts/statusline-command.sh
 ```
 
 ## インストール
@@ -28,7 +28,7 @@ ln -s "$PWD/commands/<command-name>.md" ~/.claude/commands/<command-name>.md
 ln -s "$PWD/bin/<script-name>" ~/bin/<script-name>
 
 # statusLine コマンド
-ln -s "$PWD/statusline-command.sh" ~/.claude/statusline-command.sh
+ln -s "$PWD/skills/edit-statusline/scripts/statusline-command.sh" ~/.claude/statusline-command.sh
 ```
 
 ## スキル一覧
@@ -38,6 +38,7 @@ ln -s "$PWD/statusline-command.sh" ~/.claude/statusline-command.sh
 | [compact-unfreeze](skills/compact-unfreeze/) | Remote Control ＋ `/compact` の入力フリーズバグを、バックグラウンド Monitor の発火でキューをフラッシュして回避 |
 | [heart-beat](skills/heart-beat/) | `heart-beat X分` と言うと、証明完成まで自律的に作業を続ける。CronCreate のハートビートで X 分以上アイドルにしない |
 | [autonomy-stat](skills/autonomy-stat/) | エージェントの1ターンあたりの自走時間をセッション JSONL から算出し、インタラクティブな HTML グラフ（モデル稼働 vs tool待ち）として描画 |
+| [edit-statusline](skills/edit-statusline/) | Claude Code が今渡している statusLine のデータを、黒塗りした過去の例と比べて、表示する内容を決めてステータスラインを編集 |
 | [check-usage](skills/check-usage/) | 5時間枠と週次の rate limit の状態を報告：使用率・リセット時刻・現ペースでの上限到達予測 |
 | [mermaid](skills/mermaid/) | Mermaid 図のルール：ノードに背景色を使わない・ひし形を使わない・キャプションは短く |
 | [manim-tts](skills/manim-tts/) | manim + VOICEVOX で音声付き解説動画を作るときの罠：キャッシュで音声が落ちる・消したはずの図形が復活する・日本語で LaTeX が落ちる |
@@ -74,9 +75,11 @@ ln -s "$PWD/statusline-command.sh" ~/.claude/statusline-command.sh
 
 ## statusLine
 
-[statusline-command.sh](statusline-command.sh) は2行のステータスラインを描画します。
-1行目は `host:dir`、2行目はコンテキストウィンドウと 5時間枠 / 週次の rate limit の
-ゲージ（それぞれ上限到達予測つき）、モデル名、effort です。
+[statusline-command.sh](skills/edit-statusline/scripts/statusline-command.sh) は2行のステータスラインを描画します。
+1行目は `host:dir`、2行目はコンテキストウィンドウと週次の rate limit の
+ゲージ（上限到達予測つき）、モデル名、effort です。
+本体は [edit-statusline](skills/edit-statusline/) スキルの中にあります。リポジトリ直下の
+`statusline-command.sh` は本体へのリンクで、古いインストールのために残しています。
 あわせて rate limit の読み取り値を `~/.claude/statusline-usage.log` に追記しており、
 これが [check-usage](skills/check-usage/) スキルの読むデータになります。
 
