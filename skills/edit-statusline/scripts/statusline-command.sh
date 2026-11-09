@@ -13,7 +13,7 @@
 # <m>:
 #   "o5"  opus-5   / "s5"  sonnet-5   / "f5"  fable-5
 #   "o51" opus-5.1 / "s51" sonnet-5.1 / "f51" fable-5.1
-#   "o55" opus-5.5
+#   "o55" opus-5.5 / "f52" fable-5.2
 #   "" anything else
 # A "[1m]"/"[2m]" context-size suffix on the id is ignored, so the 1M variant
 # gets the same tag as the plain model.
@@ -230,6 +230,7 @@ case "$model_base" in
   claude-opus-5-1|claude-opus-5-1-*)     model_short='o51' ;;
   claude-sonnet-5-1|claude-sonnet-5-1-*) model_short='s51' ;;
   claude-fable-5-1|claude-fable-5-1-*)   model_short='f51' ;;
+  claude-fable-5-2|claude-fable-5-2-*)   model_short='f52' ;;
   claude-opus-5|claude-opus-5-*)         model_short='o5'  ;;
   claude-sonnet-5|claude-sonnet-5-*)     model_short='s5'  ;;
   claude-fable-5|claude-fable-5-*)       model_short='f5'  ;;
