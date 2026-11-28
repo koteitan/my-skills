@@ -3,6 +3,12 @@
 # Line 1: host:dir
 # Line 2: <m><e> ctx:[bar] w:[bar]>ETA <model> <effort>
 #
+# dir is .workspace.project_dir, the directory the session was started in. It
+# does not follow a cd during the session (.workspace.current_dir does), and it
+# is the project Claude Code files the transcript under
+# (~/.claude/projects/<project_dir with / replaced by ->/), which is also the
+# unit the pushover skill turns notifications on and off for.
+#
 # No 5h gauge: since Claude Code ~2.1.3xx the payload carries only
 # .rate_limits.seven_day (the 5-hour limit is gone). five_hour is still read
 # and logged, so the log keeps its 5 columns for the check-usage skill.
@@ -66,7 +72,7 @@ mapfile -t F < <(jq -r '
     (.rate_limits.seven_day.used_percentage // ""),
     (.rate_limits.five_hour.resets_at       // ""),
     (.rate_limits.seven_day.resets_at       // ""),
-    (.workspace.current_dir // .cwd         // "")
+    (.workspace.project_dir // .workspace.current_dir // .cwd // "")
   ] | .[] | tostring' <<<"$input" 2>/dev/null)
 
 model_id=${F[0]}

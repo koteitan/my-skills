@@ -9,54 +9,54 @@
   },
   "session_name": "...",
   "model": {
-    "id": "claude-fable-5-2",
-    "display_name": "Fable 5.2"
+    "id": "claude-opus-5-5",
+    "display_name": "Opus 5.5"
   },
   "workspace": {
     "current_dir": "...",
     "project_dir": "...",
     "added_dirs": []
   },
-  "version": "2.1.321",
+  "version": "2.1.332",
   "output_style": {
     "name": "default"
   },
   "cost": {
-    "total_cost_usd": 19.733929700000004,
-    "total_duration_ms": 153736381,
-    "total_api_duration_ms": 1144435,
-    "total_lines_added": 186,
-    "total_lines_removed": 60
+    "total_cost_usd": 2.6423510000000014,
+    "total_duration_ms": 2926826,
+    "total_api_duration_ms": 519366,
+    "total_lines_added": 242,
+    "total_lines_removed": 102
   },
   "context_window": {
-    "total_input_tokens": 181551,
-    "total_output_tokens": 8,
+    "total_input_tokens": 119021,
+    "total_output_tokens": 426,
     "context_window_size": 1000000,
     "current_usage": {
       "input_tokens": 2,
-      "output_tokens": 8,
-      "cache_creation_input_tokens": 1092,
-      "cache_read_input_tokens": 180457
+      "output_tokens": 426,
+      "cache_creation_input_tokens": 305,
+      "cache_read_input_tokens": 118714
     },
-    "used_percentage": 18,
-    "remaining_percentage": 82
+    "used_percentage": 12,
+    "remaining_percentage": 88
   },
   "exceeds_200k_tokens": false,
   "prompt_cache": {
     "warm": true,
     "caching_observed": true,
     "ttl": "1h",
-    "expires_at": 1794267322,
-    "requests": 4,
+    "expires_at": 1795878867,
+    "requests": 20,
     "misses": 0,
     "expected_rebuilds": 0,
-    "hit_ratio": 0.7449943337412286,
-    "cache_write_tokens": 180457,
+    "hit_ratio": 0.9880898334818601,
+    "cache_write_tokens": 25446,
     "miss_recache_tokens": 0,
     "last_miss_at": null,
     "last_miss_cause": null,
     "miss_causes": {},
-    "recache_tokens_if_cold": 180459
+    "recache_tokens_if_cold": 119021
   },
   "fast_mode": false,
   "thinking": {
@@ -64,8 +64,8 @@
   },
   "rate_limits": {
     "seven_day": {
-      "used_percentage": 64,
-      "resets_at": 1794567600
+      "used_percentage": 28,
+      "resets_at": 1796382000
     }
   }
 }

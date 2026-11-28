@@ -80,4 +80,5 @@ payload". It is raw: never commit it, never paste it whole into a public place.
   means changing `skills/check-usage/scripts/check-usage.py` in the same
   commit.
 - All payload fields are read in the single `jq` call (one process per redraw).
-  Add new fields there; keep `.workspace.current_dir` last (free text).
+  Add new fields there; keep the directory field
+  (`.workspace.project_dir // .workspace.current_dir // .cwd`) last (free text).
