@@ -49,6 +49,7 @@ ln -s "$PWD/skills/edit-statusline/scripts/statusline-command.sh" ~/.claude/stat
 | [sessiondb](skills/sessiondb/) | Claude Code セッション JSONL ログを SQLite + FTS5 で全文検索 |
 | [use-bms](skills/use-bms/) | [yaBMS](https://github.com/koteitan/yaBMS) の `c/bms` CLI をビルドして使う：バシク行列の展開・比較・標準判定・ループ検出 |
 | [formalization-statement-fidelity-audit](skills/formalization-statement-fidelity-audit/) | 形式化が原文どおりかを命題ごとに監査し、差異を X/Y/Z/W/S/R/U に分類して `diff/` にまとめる |
+| [login-chm-again](skills/login-chm-again/) | chm（cross-host-msg）に、そのセッションが以前参加したのと同じサーバー・同じ room・同じ名前で再参加 |
 
 ## スラッシュコマンド一覧
 
