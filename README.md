@@ -50,6 +50,7 @@ ln -s "$PWD/skills/edit-statusline/scripts/statusline-command.sh" ~/.claude/stat
 | [use-bms](skills/use-bms/) | Build and drive the [yaBMS](https://github.com/koteitan/yaBMS) `c/bms` CLI: expand, compare, standard-check and loop-hunt Bashicu Matrices |
 | [formalization-statement-fidelity-audit](skills/formalization-statement-fidelity-audit/) | Audit a formalization against the article it formalizes, one page per proposition, every difference classified X/Y/Z/W/S/R/U |
 | [login-chm-again](skills/login-chm-again/) | Rejoin chm (cross-host-msg) with the same server, room and name the session joined with before |
+| [pushover](skills/pushover/) | Turn Pushover mobile notifications on or off per project (the directory a session starts in); once on, notify only when the turn ends waiting for the human (reply not ending with 🤖) or on a permission prompt |
 
 ## Slash commands
 
