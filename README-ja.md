@@ -42,7 +42,7 @@ ln -s "$PWD/skills/edit-statusline/scripts/statusline-command.sh" ~/.claude/stat
 | [check-usage](skills/check-usage/) | 5時間枠と週次の rate limit の状態を報告：使用率・リセット時刻・現ペースでの上限到達予測 |
 | [mermaid](skills/mermaid/) | Mermaid 図のルール：ノードに背景色を使わない・ひし形を使わない・キャプションは短く |
 | [manim-tts](skills/manim-tts/) | manim + VOICEVOX で音声付き解説動画を作るときの罠：キャッシュで音声が落ちる・消したはずの図形が復活する・日本語で LaTeX が落ちる |
-| [my-github-md-rule](skills/my-github-md-rule/) | GitHub 上で日英バイリンガルの markdown ドキュメントを生成するルール |
+| [my-github-md-rule](skills/my-github-md-rule/) | GitHub 上で単一言語または多言語（主言語と訳）の markdown ドキュメントを生成するルール |
 | [github-math-check](skills/github-math-check/) | Markdown の数式が GitHub 側の変換を経ても壊れないか、ブラウザに渡る文字列そのものを描画して検証。数式ではない地の文の式で `*` と `_` が斜体になる箇所も探す |
 | [nostr](skills/nostr/) | Nostr 作業の集約：リレー探索・NIP-19 bech32 の自前実装・CLI でのリレー調査・Web アプリの標準構成 |
 | [webapp-defaults](skills/webapp-defaults/) | 素の Web ページを作るときの既定：ダークモード ON・右上ハンバーガーメニュー・UI 状態を localStorage に保存 |

@@ -42,7 +42,7 @@ ln -s "$PWD/skills/edit-statusline/scripts/statusline-command.sh" ~/.claude/stat
 | [check-usage](skills/check-usage/) | Report the 5-hour and weekly rate-limit state: percent used, reset time, and the exhaustion forecast at the current pace |
 | [mermaid](skills/mermaid/) | Rules for drawing Mermaid diagrams: no node fills, no diamonds, short captions |
 | [manim-tts](skills/manim-tts/) | Pitfalls of building narrated explainer videos with manim + VOICEVOX TTS: cache-dropped audio, mobjects that reappear, LaTeX failures on Japanese |
-| [my-github-md-rule](skills/my-github-md-rule/) | Rules for generating bilingual (EN/JA) markdown documents on GitHub |
+| [my-github-md-rule](skills/my-github-md-rule/) | Rules for generating single-language or multilingual (a main language plus translations) markdown documents on GitHub |
 | [github-math-check](skills/github-math-check/) | Verify that Markdown math survives GitHub's own transformations, by rendering the exact string GitHub hands to the browser; also finds plain-text formulas whose `*` and `_` turn into italics |
 | [nostr](skills/nostr/) | Nostr hub: relay discovery, DIY NIP-19 bech32 entities, CLI relay debugging, and the standard web-app stack |
 | [webapp-defaults](skills/webapp-defaults/) | Defaults for a scratch-built vanilla page: dark mode on, top-right hamburger menu, UI state kept in localStorage |

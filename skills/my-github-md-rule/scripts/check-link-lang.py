@@ -8,15 +8,18 @@ checker flags links where the target's language variant differs from the
 source file's language -- but only when the correct same-language sibling
 actually exists on disk, so single-language documents are never flagged.
 
-Language of a file is decided by its name suffix, which depends on the mode
-(see ../SKILL.md):
+Language of a file is decided by its name (see ../SKILL.md, mode 2,
+multilingual). The skill fixes no language; the task decides them:
 
-  mode 3 (Japanese main):  README.md = ja,  README-en.md = en
-  mode 4 (English  main):  README.md = en,  README-ja.md = ja
+  a two-letter `-<code>` suffix (`README-ja.md`, `README-en.md`, ...) means
+  that language, when the bare file (`README.md`) is in the same directory or
+  the code is listed with --langs;
+  any other name (`README.md`, `03-bm4-wo.md`) is in the main language, given
+  with --main.
 
-`-ja` / `-en` suffixes always mean Japanese / English; a bare name takes the
-mode's main language. Pick the mode with --mode. Modes 1 and 2 are
-single-language, so there is nothing to cross-check.
+The former options --mode 3 and --mode 4 are still accepted (they mean
+--main ja and --main en). Mode 1 is single-language, so there is nothing to
+cross-check.
 
 Navigation links -- the language switcher (`[English](README.md)`,
 `[日本語](README-ja.md)`) and the back link (`[← Back](../README.md)`) -- are
@@ -24,7 +27,7 @@ intentional cross-language links and are skipped. They are recognized by their
 visible text (language names and back arrows), not by their target.
 
 Usage:
-  check-link-lang.py --mode 4 [PATH ...]
+  check-link-lang.py --main CODE [PATH ...]
 
 PATH may be files or directories (recursed). Default: current directory.
 Exit code is 1 when any mismatch is found, 0 otherwise, so it works in CI.
@@ -44,8 +47,15 @@ FENCE_RE = re.compile(r"^\s*(```|~~~)")
 # Compact tokens that mark a navigation link (language switcher / back link).
 # Link text is reduced to lowercase letters + CJK before comparing, so arrows,
 # emoji, brackets and backticks around the word do not matter.
+# A language code: two lowercase letters (ISO 639-1), used as a `-<code>`
+# filename suffix and as the value of --main.
+CODE_RE = re.compile(r"[a-z]{2}")
+SUFFIX_RE = re.compile(r"^(.*)-([a-z]{2})$")
+
 NAV_TOKENS = {
     "english", "japanese", "日本語", "en", "ja",  # language switchers
+    "chinese", "中文", "简体中文", "繁體中文", "zh",
+    "korean", "ko", "french", "fr", "german", "de", "spanish", "es",
     "back", "戻る", "もどる", "top", "home", "index",  # back / home links
 }
 _KEEP_RE = re.compile(r"[a-z぀-ヿ一-鿿]+")
@@ -61,17 +71,17 @@ def is_nav_link(text: str) -> bool:
     return core == "" or core in NAV_TOKENS
 
 
-def classify(name: str, main_lang: str):
+def classify(name: str, main_lang: str, directory: str, langs):
     """Return (language, base) for a markdown filename.
 
-    base is the path stem with any -ja/-en suffix removed, so that two language
+    base is the path stem with any -<code> suffix removed, so that the language
     variants of the same document share a base.
     """
     stem = name[:-3] if name.endswith(".md") else name
-    if stem.endswith("-ja"):
-        return "ja", stem[:-3]
-    if stem.endswith("-en"):
-        return "en", stem[:-3]
+    m = SUFFIX_RE.match(stem)
+    if m and (m.group(2) in langs
+              or os.path.isfile(os.path.join(directory, m.group(1) + ".md"))):
+        return m.group(2), m.group(1)
     return main_lang, stem
 
 
@@ -112,11 +122,11 @@ def collect_files(paths):
     return sorted(set(files))
 
 
-def check_file(path: str, main_lang: str):
+def check_file(path: str, main_lang: str, langs):
     """Return a list of issue strings for one source file."""
     issues = []
     src_dir = os.path.dirname(path) or "."
-    slang, _ = classify(os.path.basename(path), main_lang)
+    slang, _ = classify(os.path.basename(path), main_lang, src_dir, langs)
 
     for lineno, text, target in iter_links(path):
         if is_nav_link(text):
@@ -129,7 +139,8 @@ def check_file(path: str, main_lang: str):
         if "://" in raw or raw.startswith("mailto:") or os.path.isabs(raw):
             continue
 
-        tlang, tbase = classify(os.path.basename(raw), main_lang)
+        tdir = os.path.normpath(os.path.join(src_dir, os.path.dirname(raw)))
+        tlang, tbase = classify(os.path.basename(raw), main_lang, tdir, langs)
         if tlang == slang:
             continue
 
@@ -150,11 +161,19 @@ def main(argv=None):
     ap = argparse.ArgumentParser(
         description="Detect cross-language link mistakes (my-github-md-rule).",
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="Modes: 3 = Japanese main (README.md=ja), 4 = English main (README.md=en).",
+        epilog="Example: --main zh treats README.md as zh and README-<code>.md as <code>.",
     )
     ap.add_argument(
-        "--mode", type=int, choices=(3, 4), required=True,
-        help="skill mode: 3 (Japanese main) or 4 (English main)",
+        "--main", metavar="CODE",
+        help="main language of the task (two-letter code), the language of a bare README.md",
+    )
+    ap.add_argument(
+        "--langs", metavar="CODES", default="",
+        help="comma-separated codes that always count as -<code> suffixes",
+    )
+    ap.add_argument(
+        "--mode", type=int, choices=(3, 4),
+        help="former option: 3 = --main ja, 4 = --main en",
     )
     ap.add_argument(
         "paths", nargs="*", default=["."],
@@ -162,12 +181,25 @@ def main(argv=None):
     )
     args = ap.parse_args(argv)
 
-    main_lang = "ja" if args.mode == 3 else "en"
+    if args.main is not None and not CODE_RE.fullmatch(args.main):
+        ap.error(f"--main must be a two-letter language code, not {args.main!r}")
+    from_mode = {3: "ja", 4: "en"}.get(args.mode)
+    if args.main is None and from_mode is None:
+        ap.error("give the main language with --main (or the former --mode 3/4)")
+    if args.main and from_mode and args.main != from_mode:
+        ap.error(f"--main {args.main} contradicts --mode {args.mode}")
+    main_lang = args.main or from_mode
+    langs = {c for c in args.langs.split(",") if c}
+    bad = [c for c in langs if not CODE_RE.fullmatch(c)]
+    if bad:
+        ap.error(f"--langs must list two-letter codes, not {bad}")
+    if from_mode:
+        langs |= {"ja", "en"}  # the former modes always read -ja / -en
     files = collect_files(args.paths)
 
     issues = []
     for f in files:
-        issues.extend(check_file(f, main_lang))
+        issues.extend(check_file(f, main_lang, langs))
 
     for line in issues:
         print(line)
